@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrap Studio | Car Customization</title>
+    <link rel="stylesheet" href="style.css">
+   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+    <h1>WRAP <span>STUDIO</span></h1>
+
+    <p id="tagline">Your Car. Your Style.</p>
+
+    <div class="language-switch">
+        <button id="english" class="language-btn active"
+                lang="en" aria-pressed="true">
+            EN
+        </button>
+
+        <button id="spanish" class="language-btn"
+                lang="es" aria-pressed="false">
+            ES
+        </button>
+    </div>
+</header>
+
+    <main>
+
+        <section class="intro">
+            <p class="eyebrow">THE CUSTOMIZATION EXPERIENCE</p>
+            <h2>Build Your Vision.</h2>
+            <p>Explore different styles and personalize your vehicle.</p>
+        </section>
+
+        <div class="studio">
+
+            <section class="preview">
+                <p class="section-label">01 / VEHICLE PREVIEW</p>
+
+                <div id="car-preview"></div>
+
+                <div class="vehicle-info" aria-live="polite">
+                    <h2 id="vehicle-name">2020 Honda Civic</h2>
+                    <p id="vehicle-type">Sport Sedan</p>
+                </div>
+              <div class="build-summary">
+
+    <h3 id="summary-heading">
+    <button type="button"
+            id="summary-toggle"
+            aria-expanded="true"
+            aria-controls="build-summary-content">
+        <span id="summary-title">Your Build</span>
+        <span id="summary-arrow" aria-hidden="true">⌄</span>
+    </button>
+</h3>
+
+    <div id="build-summary-content"
+         class="summary-grid">
+    </div>
+
+</div>  
+            </section>
+
+            <aside class="controls">
+
+                <h2>Configure</h2>
+
+                <div class="control-group">
+                    <label for="vehicle">Select Vehicle</label>
+
+                    <select id="vehicle">
+                        <option value="civic">2020 Honda Civic</option>
+                        <option value="accord">2019 Honda Accord</option>
+                        <option value="mustang">2020 Ford Mustang</option>
+                    </select>
+                </div>
+                
+<div class="control-group">
+    <h3>Wrap Color</h3>
+
+    <div id="color-options" class="color-options"></div>
+
+    <p id="selected-color">Metallic Silver</p>
+
+    <label for="custom-color" id="custom-color-label">
+        Custom Color
+    </label>
+
+    <input type="color" id="custom-color" value="#b8bec5">
+</div>
+
+
+                
+<div class="control-group">
+    <h3>Wrap Finish</h3>
+
+    <div class="finish-options">
+        <button type="button" class="finish-btn selected"
+                data-finish="gloss" aria-pressed="true">
+            Gloss
+        </button>
+
+        <button type="button" class="finish-btn"
+                data-finish="satin" aria-pressed="false">
+            Satin
+        </button>
+
+        <button type="button" class="finish-btn"
+                data-finish="matte" aria-pressed="false">
+            Matte
+        </button>
+    </div>
+</div>
+
+
+ 
+<div class="control-group rim-design-group">
+    <h3 id="rim-design-heading">Rim Design</h3>
+
+    <div class="rim-design-options">
+
+        <button type="button"
+                class="rim-design-btn selected"
+                data-design="factory"
+                aria-pressed="true">
+            Factory
+        </button>
+
+        <button type="button"
+                class="rim-design-btn"
+                data-design="sport"
+                aria-pressed="false">
+            Sport
+        </button>
+
+        <button type="button"
+                class="rim-design-btn"
+                data-design="multispoke"
+                aria-pressed="false">
+            Multi-spoke
+        </button>
+
+        <button type="button"
+                class="rim-design-btn"
+                data-design="deepdish"
+                aria-pressed="false">
+            Deep Dish
+        </button>
+
+    </div>
+</div>
+               
+<div class="control-group">
+    <h3>Wheel Style</h3>
+
+    <div class="wheel-options">
+
+        <button type="button" class="wheel-btn selected"
+                data-wheel="factory" aria-pressed="true">
+            Factory
+        </button>
+
+        <button type="button" class="wheel-btn"
+                data-wheel="black" aria-pressed="false">
+            Gloss Black
+        </button>
+
+        <button type="button" class="wheel-btn"
+                data-wheel="chrome" aria-pressed="false">
+            Chrome
+        </button>
+
+        <button type="button" class="wheel-btn"
+                data-wheel="bronze" aria-pressed="false">
+            Bronze
+        </button>
+
+    </div>
+</div>
+
+
+<div class="control-group tint-group">
+    <h3 id="tint-heading">Window Tint</h3>
+
+    <div class="tint-options">
+
+        <button type="button" class="tint-btn selected"
+                data-tint="factory" aria-pressed="true">
+            Factory
+        </button>
+
+        <button type="button" class="tint-btn"
+                data-tint="light" aria-pressed="false">
+            Light (50%)
+        </button>
+
+        <button type="button" class="tint-btn"
+                data-tint="medium" aria-pressed="false">
+            Medium (35%)
+        </button>
+
+        <button type="button" class="tint-btn"
+                data-tint="dark" aria-pressed="false">
+            Dark (5%)
+        </button>
+
+    </div>
+</div>
+
+                
+<div class="control-group">
+    <h3 id="suspension-heading">Suspension</h3>
+
+    <div class="suspension-options">
+
+        <button type="button"
+                class="suspension-btn selected"
+                data-suspension="stock"
+                aria-pressed="true">
+            Stock
+        </button>
+
+        <button type="button"
+                class="suspension-btn"
+                data-suspension="lowered"
+                aria-pressed="false">
+            Lowered
+        </button>
+
+        <button type="button"
+                class="suspension-btn"
+                data-suspension="slammed"
+                aria-pressed="false">
+            Slammed
+        </button>
+
+    </div>
+</div>
+
+<div class="control-group camber-group">
+    <h3 id="camber-heading">Camber</h3>
+
+    <div class="camber-options">
+
+        <button type="button"
+                class="camber-btn selected"
+                data-camber="stock"
+                aria-pressed="true">
+            Stock
+        </button>
+
+        <button type="button"
+                class="camber-btn"
+                data-camber="moderate"
+                aria-pressed="false">
+            Moderate
+        </button>
+
+        <button type="button"
+                class="camber-btn"
+                data-camber="aggressive"
+                aria-pressed="false">
+            Aggressive
+        </button>
+
+    </div>
+</div>
+
+
+<div class="control-group chrome-group">
+    <h3 id="chrome-heading">Chrome Delete</h3>
+
+    <div class="chrome-options">
+
+        <button type="button"
+                class="chrome-btn selected"
+                data-chrome="factory"
+                aria-pressed="true">
+            Original
+        </button>
+
+        <button type="button"
+                class="chrome-btn"
+                data-chrome="blackout"
+                aria-pressed="false">
+            Blackout
+        </button>
+
+    </div>
+</div>
+
+<div class="control-group caliper-group">
+    <h3 id="caliper-heading">Brake Caliper Color</h3>
+
+    <div class="caliper-options">
+
+        <button type="button"
+                class="caliper-btn selected"
+                data-caliper="factory"
+                aria-pressed="true">
+            Factory
+        </button>
+
+        <button type="button"
+                class="caliper-btn"
+                data-caliper="red"
+                aria-pressed="false">
+            Racing Red
+        </button>
+
+        <button type="button"
+                class="caliper-btn"
+                data-caliper="yellow"
+                aria-pressed="false">
+            Sport Yellow
+        </button>
+
+        <button type="button"
+                class="caliper-btn"
+                data-caliper="blue"
+                aria-pressed="false">
+            Electric Blue
+        </button>
+
+        <button type="button"
+                class="caliper-btn"
+                data-caliper="green"
+                aria-pressed="false">
+            Lime Green
+        </button>
+
+    </div>
+</div>
+<div class="control-group background-group">
+    <h3 id="background-heading">Preview Environment</h3>
+
+    <div class="background-options">
+
+        <button type="button"
+                class="background-btn selected"
+                data-background="studio"
+                aria-pressed="true">
+            Dark Studio
+        </button>
+
+        <button type="button"
+                class="background-btn"
+                data-background="garage"
+                aria-pressed="false">
+            Garage
+        </button>
+
+        <button type="button"
+                class="background-btn"
+                data-background="outdoor"
+                aria-pressed="false">
+            Outdoor
+        </button>
+
+        <button type="button"
+                class="background-btn"
+                data-background="showroom"
+                aria-pressed="false">
+            White Showroom
+        </button>
+
+    </div>
+</div>
+<button type="button" id="save-build" class="save-build-btn">
+    Save My Build
+</button>
+                <button id="reset">Reset Customization</button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Wrap Studio | WEB-110 Vibe Coding Project</p>
+        <p>Illustrative vehicle previews</p>
+    </footer>
+
+</body>
+</html>

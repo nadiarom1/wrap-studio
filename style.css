@@ -1,0 +1,1275 @@
+
+:root {
+    --accent: #8fba42;
+    --background: #121416;
+    --panel: #1e2124;
+    --border: #363a3e;
+    --text: #f5f5f5;
+    --muted: #b0b4b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    padding: 20px 6%;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+header span {
+    color: var(--accent);
+}
+
+header p {
+    color: var(--muted);
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.intro h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.intro p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.studio {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.preview,
+.controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.section-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#car-preview {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(
+        ellipse,
+        #373c40,
+        #181a1d
+    );
+    border-radius: 8px;
+}
+
+#car-preview svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.vehicle-info h2 {
+    margin-bottom: 0;
+}
+
+.vehicle-info p {
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.controls h2 {
+    margin-top: 0;
+}
+
+.control-group {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.control-group label,
+.control-group h3 {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #121416;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.coming-soon {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: var(--accent);
+    color: #121416;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a4ce58;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .studio {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .preview,
+    .controls {
+        padding: 18px;
+    }
+
+    #car-preview {
+        min-height: 180px;
+    }
+}
+
+/* English and Spanish language switch */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.language-btn {
+    width: auto;
+    margin: 0;
+    padding: 8px 15px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.language-btn.active {
+    background: var(--accent);
+    color: var(--background);
+    border-color: var(--accent);
+}
+
+.language-btn:hover {
+    background: var(--accent);
+    color: var(--background);
+}
+
+@media (max-width: 768px) {
+    .language-switch {
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+/* Realistic vehicle preview */
+
+.realistic-car {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    padding: 20px;
+    filter: drop-shadow(0 15px 12px rgba(0, 0, 0, 0.5));
+}
+
+/* Wrap color customization */
+
+.color-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.color-swatch {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 0;
+    border: 2px solid #555;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+}
+
+.color-swatch.selected {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#selected-color {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#custom-color {
+    width: 100%;
+    height: 45px;
+    padding: 4px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Vehicle body masking */
+
+.vehicle-layer {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+}
+
+.vehicle-layer .realistic-car {
+    width: 100%;
+    height: auto;
+    display: block;
+    padding: 0;
+    filter: none;
+}
+
+.wrap-overlay {
+    position: absolute;
+    inset: 0;
+
+    -webkit-mask-image: var(--body-mask);
+    mask-image: var(--body-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+#custom-color:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Wrap finish customization */
+
+.finish-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.finish-btn {
+    width: 100%;
+    margin: 0;
+    padding: 12px 5px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.finish-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.finish-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Wrap finish visual effects */
+
+.wrap-overlay {
+    transition: filter 0.3s ease;
+}
+
+/* Gloss finish */
+
+#car-preview[data-finish="gloss"] .wrap-overlay {
+    filter: brightness(1.15) saturate(1.15) contrast(1.2);
+}
+
+/* Satin finish */
+
+#car-preview[data-finish="satin"] .wrap-overlay {
+    filter: brightness(1.05) saturate(0.95) contrast(0.95);
+}
+
+/* Matte finish */
+
+#car-preview[data-finish="matte"] .wrap-overlay {
+    filter: brightness(0.9) saturate(0.8) contrast(0.75);
+}
+
+/* Wheel customization */
+
+.wheel-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.wheel-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.wheel-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.wheel-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Independent wheel color overlay */
+
+.wheel-overlay {
+    position: absolute;
+    inset: 0;
+
+    -webkit-mask-image: var(--wheel-mask);
+    mask-image: var(--wheel-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+/* Original factory rims */
+
+.wheel-overlay[data-wheel="factory"] {
+    opacity: 0;
+}
+
+/* Gloss black rims */
+
+.wheel-overlay[data-wheel="black"] {
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+}
+
+/* Chrome rims */
+
+.wheel-overlay[data-wheel="chrome"] {
+    mix-blend-mode: screen;
+    opacity: 0.45;
+}
+
+/* Bronze rims */
+
+.wheel-overlay[data-wheel="bronze"] {
+    mix-blend-mode: color;
+    opacity: 0.95;
+}
+
+/* Window tint customization */
+
+.tint-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.tint-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.tint-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.tint-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Independent window tint overlay */
+
+.tint-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: #080b0e;
+
+    -webkit-mask-image: var(--window-mask);
+    mask-image: var(--window-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Suspension customization */
+
+.suspension-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.suspension-btn {
+    width: 100%;
+    margin: 0;
+    padding: 12px 5px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.suspension-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.suspension-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Suspension image layers */
+
+.stance-body {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+
+    -webkit-mask-image: var(--stance-mask);
+    mask-image: var(--stance-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    transform: translateY(var(--suspension-drop));
+    transition: transform 0.3s ease;
+
+    z-index: 2;
+}
+
+.stance-wheels {
+    position: absolute;
+    inset: 0;
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    -webkit-mask-image: var(--stance-mask);
+    mask-image: var(--stance-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    isolation: isolate;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Camber customization */
+
+.camber-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.camber-btn {
+    width: 100%;
+    margin: 0;
+    padding: 12px 5px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.camber-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.camber-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Independent camber wheel layers */
+
+.camber-wheel {
+    position: absolute;
+    inset: 0;
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    -webkit-mask-image: var(--camber-mask);
+    mask-image: var(--camber-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    isolation: isolate;
+    pointer-events: none;
+
+    transition: transform 0.3s ease;
+}
+
+/* Chrome delete customization */
+
+.chrome-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.chrome-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.chrome-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.chrome-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Independent chrome delete overlay */
+
+.chrome-overlay {
+    position: absolute;
+    inset: 0;
+
+    background-color: #111214;
+
+    -webkit-mask-image: var(--chrome-mask);
+    mask-image: var(--chrome-mask);
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    mix-blend-mode: normal;
+
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Custom rim designs */
+
+.rim-design-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.rim-design-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.rim-design-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.rim-design-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Custom rim graphics overlay */
+
+.custom-rim {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    transform-origin: center;
+    overflow: hidden;
+}
+
+.custom-rim svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Fit rim graphics to the vehicle perspective */
+
+.custom-rim svg {
+    transform: scale(1.05);
+}
+
+/* Preserve camber compatibility */
+
+.camber-wheel .custom-rim {
+    z-index: 3;
+}
+#car-preview .custom-rim svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: none;
+}
+
+/* Brake caliper customization */
+
+.caliper-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.caliper-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.caliper-btn::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--caliper-color);
+    border: 1px solid #777;
+}
+
+.caliper-btn[data-caliper="factory"] {
+    --caliper-color: #777777;
+}
+
+.caliper-btn[data-caliper="red"] {
+    --caliper-color: #d92332;
+}
+
+.caliper-btn[data-caliper="yellow"] {
+    --caliper-color: #efc52b;
+}
+
+.caliper-btn[data-caliper="blue"] {
+    --caliper-color: #2464dd;
+}
+
+.caliper-btn[data-caliper="green"] {
+    --caliper-color: #8fba42;
+}
+
+.caliper-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.caliper-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.caliper-btn:first-child {
+    grid-column: 1 / -1;
+}
+/* Preview environment customization */
+
+.background-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.background-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.background-btn:hover {
+    background: #292d30;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.background-btn.selected {
+    background: rgba(143, 186, 66, 0.1);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+/* Preview environments */
+
+#car-preview {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Dark Studio */
+
+#car-preview[data-background="studio"] {
+    background-image: radial-gradient(
+        ellipse,
+        #373c40,
+        #181a1d
+    );
+}
+
+/* Performance Garage */
+
+#car-preview[data-background="garage"] {
+    background-image: url("images/garage.png");
+}
+
+/* Outdoor Rooftop */
+
+#car-preview[data-background="outdoor"] {
+    background-image: url("images/outdoor.png");
+}
+
+/* White Showroom */
+
+#car-preview[data-background="showroom"] {
+    background-image: radial-gradient(
+        ellipse at center,
+        #ffffff,
+        #d9dce0
+    );
+}
+/* Save My Build button */
+
+.save-build-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    background: #8fba42;
+    color: #121416;
+    border: 2px solid #8fba42;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.save-build-btn:hover {
+    background: #a5d350;
+    box-shadow: 0 0 15px rgba(143, 186, 66, 0.3);
+}
+
+.save-build-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#reset {
+    background: transparent;
+    color: #8fba42;
+    border: 1px solid #8fba42;
+}
+
+#reset:hover {
+    background: rgba(143, 186, 66, 0.1);
+}
+/* ==================================
+   RESPONSIVE STUDIO LAYOUT
+   ================================== */
+
+main {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.studio > * {
+    min-width: 0;
+}
+
+.preview {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 900px) {
+
+    .studio {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        position: static;
+    }
+}
+/* Vehicle presentation refinement */
+
+#car-preview {
+    border-radius: 12px;
+    position: relative;
+}
+
+.vehicle-layer {
+    position: relative;
+}
+
+.vehicle-layer::before {
+    content: "";
+    position: absolute;
+    left: 15%;
+    bottom: 18%;
+    width: 72%;
+    height: 5%;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    filter: blur(12px);
+    z-index: -1;
+    pointer-events: none;
+}
+/* Compact professional header */
+
+header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 6px;
+    padding: 24px 32px;
+    text-align: left;
+    border-bottom: 2px solid #8fba42;
+}
+
+header h1 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 32px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+#tagline {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+    margin: 0;
+    color: #b0b4b8;
+}
+
+.language-switch {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.language-btn {
+    width: auto;
+    padding: 10px 16px;
+    margin: 0;
+}
+
+/* Mobile header */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px 16px;
+        column-gap: 10px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    #tagline {
+        font-size: 12px;
+    }
+
+    .language-btn {
+        padding: 8px 10px;
+    }
+}
+/* Live build summary */
+
+.build-summary {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.build-summary h3 {
+    color: #8fba42;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 16px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.summary-item {
+    background: #151719;
+    border: 1px solid #363a3e;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.summary-label {
+    display: block;
+    color: #b0b4b8;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.summary-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.summary-swatch {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid #777;
+}
+
+/* Keep tall previews accessible on desktop */
+
+@media (min-width: 901px) {
+    .preview {
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
+}
+/* Prevent vehicle preview from shrinking */
+
+.preview {
+    display: flex;
+    flex-direction: column;
+}
+
+#car-preview {
+    flex-shrink: 0;
+    height: auto;
+}
+
+.preview > * {
+    flex-shrink: 0;
+}
+
+.vehicle-layer {
+    width: 100%;
+    height: auto;
+}
+
+.vehicle-layer .realistic-car {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+/* Collapsible build summary */
+
+#summary-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: #8fba42;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: left;
+    cursor: pointer;
+}
+
+#summary-arrow {
+    font-size: 24px;
+    transition: transform 0.2s ease;
+}
+
+#summary-toggle[aria-expanded="true"] #summary-arrow {
+    transform: rotate(180deg);
+}
+
+#build-summary-content[hidden] {
+    display: none;
+}
+
+#summary-toggle:focus-visible {
+    outline: 2px solid #8fba42;
+    outline-offset: 5px;
+}
+
+/* Mobile summary adjustments */
+
+@media (max-width: 900px) {
+
+    #summary-toggle {
+        min-height: 44px;
+    }
+
+    .build-summary {
+        margin-top: 16px;
+        padding-top: 12px;
+    }
+
+    .summary-grid {
+        margin-top: 12px;
+    }
+}
+/* ==================================
+   ACCESSIBILITY IMPROVEMENTS
+   ================================== */
+
+/* Visible keyboard focus */
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #8fba42;
+    outline-offset: 4px;
+}
+
+/* Accessible touch targets */
+
+button,
+select,
+input[type="color"] {
+    min-height: 44px;
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
